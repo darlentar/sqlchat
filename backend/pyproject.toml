@@ -1,0 +1,44 @@
+[project]
+name = "kaelio"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=1.4.1",
+    "fastapi>=0.121.1",
+    "numpy>=2.3.4",
+    "openai>=2.7.1",
+    "pandas>=2.3.3",
+    "pydantic>=2.12.4",
+    "uvicorn>=0.30.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.8,<0.10.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+kaelio = "kaelio:cli"
+kaelio-server = "kaelio.server:run_server"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "ruff>=0.14.4",
+]
+
+[tool.pytest.ini_options]
+markers = [ "paid", "slow" ]
+addopts = [
+    "--import-mode=importlib",
+    "-k not paid and not slow"
+]
+filterwarnings = [
+    "ignore:enable_cleanup_closed:DeprecationWarning:aiohttp.connector",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "Q", "I"]
